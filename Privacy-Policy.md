@@ -1,4 +1,3 @@
-Welcome to the hashed-wallet wiki!
 **Privacy Policy**
 
 Hypha, Inc built the Hashed Wallet app as an Open Source app. This SERVICE is provided by Hypha, Inc at no cost and is intended for use as is.
