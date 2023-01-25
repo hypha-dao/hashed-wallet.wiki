@@ -51,7 +51,7 @@ ssr://H4sIAAAAAAAAE0WMu26DQBRE_-XWFBYEZLsLhpDwiAwO2AQormF5hKeXBRQs_7tXSpFudObM3C
 
 1. Take a json Object - either a dictionary / map style object, or an array. 
 2. Convert it to a string using a JSON encoder
-3. Convert the string to bytes
+3. Convert the string to bytes with UTF8 encoding.
 4. Compress the bytes with gzip
 5. Convert the zipped bytes to a string using the Base64Url standard - a subset of base64 suitable for URLs.
 6. Create URL with URL scheme ssr://<payload>
