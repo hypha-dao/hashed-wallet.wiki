@@ -46,3 +46,47 @@ Corresponding encoded URL
 ```
 ssr://H4sIAAAAAAAAE0WMu26DQBRE_-XWFBYEZLsLhpDwiAwO2AQormF5hKeXBRQs_7tXSpFudObM3CEtseo-MthDiWNJMhCAUexGTFnVdyPsozu0fTY1hCuUpP1M6C-XUmwaTlJKkBHvn4-kywjlzVgVHQ8CDEix5UcQRTHIGioqCe2DpHrzSXyXrq5ingvH-GY3y8iwt5xjmbHQyWUlwIMfg8BHun8rd9vK-lzO7s-whu4xWCRbd6sKAwfVl3AQp-LyKueO9abZ9d_I0K_DKu70-uRIs8XWydcvbBms7VxMYSt-ed7Yktqd8tDUzGGNIRFEQdpsNgk8kscTHuDEbRoBAAA=
 ```
+
+### Encoding and decoding
+
+1 - Take a json Object - either a dictionary / map style object, or an array. 
+2 - Convert it to a string using a JSON encoder
+3 - Convert the string to bytes
+4 - Compress the bytes with gzip
+5 - Convert the zipped bytes to a string using the Base64Url standard - a subset of base64 suitable for URLs.
+6 - Create URL with URL scheme ssr://<payload>
+
+For decoding, the reverse. 
+
+Code example (dart)
+```
+  static const urlScheme = "ssr";
+
+  String jsonToSigningRequestUrl(dynamic jsonObj) {
+    final string = json.encode(jsonObj);
+    final bytes = utf8.encode(string);
+    final zippedBytes = gzip.encode(bytes);
+    final base64url = base64Url.encode(zippedBytes);
+    return "$urlScheme://$base64url";
+  }
+
+  /// returns JSON object
+  dynamic signingRequestUrlToJson(String url) {
+    final urlComponents = url.split("://");
+    if (urlComponents.length == 2) {
+      if (urlComponents[0] == urlScheme) {
+        final payload = urlComponents[1];
+        final zippedBytes = base64Url.decode(payload);
+        final bytes = gzip.decode(zippedBytes);
+        final string = utf8.decode(bytes);
+        final result = json.decode(string);
+        return result;
+      } else {
+        throw "Unsupported URL scheme: ${urlComponents[0]}";
+      }
+    } else {
+      throw "Invalid URL: $url";
+    }
+  }
+
+```
