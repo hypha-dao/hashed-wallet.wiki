@@ -95,7 +95,7 @@ Code example (dart)
 
 A full binary encoding would yield the perfect compressed data. 
 
-However, experiments show that binary is only around 30% more efficient than zipped json (reference)
+However, experiments show that binary is only around 30% more efficient than zipped json ([Reference Link](https://stackoverflow.com/questions/35845850/performance-of-gzipped-json-vs-efficient-binary-serialization))
 
 Binary encoding of all possible field values would significantly increase the complexity of implementing clients that can handle this format. 
 
