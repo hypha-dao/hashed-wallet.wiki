@@ -89,5 +89,18 @@ Code example (dart)
       throw "Invalid URL: $url";
     }
   }
-
 ```
+
+### More efficient encoding methods
+
+A full binary encoding would yield the perfect compressed data. 
+
+However, experiments show that binary is only around 30% more efficient than zipped json (reference)
+
+Binary encoding of all possible field values would significantly increase the complexity of implementing clients that can handle this format. 
+
+Whereas JSON, UTF8, and gzip are all readily available on all platforms, and easy and straightforward to test and to use. 
+
+QR codes are limited in size, so size is important. 
+
+However, the benefits of simplicity outweigh the drawbacks of a roughtly 30% larger payload. 
