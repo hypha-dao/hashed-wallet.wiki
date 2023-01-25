@@ -12,5 +12,37 @@ A SSR has the following properties:
 - Chain ID - a substrate Chain ID (insert link) specifying the chain the transaction should be signed on
 - Type - identity or sign - The default type is sign. Standard 1.0 will have an identity type request that allows a user to authenticate themselves using their substrate account key. 
 - Callback URL - called for identity and also to inform a backend that a transaction has been made or has failed. 
-- Transactions - a list of extrinsics calls with data parameters
-- "signer" 
+- Transactions - a list of extrinsics calls with data parameters to be executed.
+- "signer" account template - allows the SSR to specify the "signer" account id without knowing this account ID - the client replaces all occurrences of signer with the signing account they choose to execute the transction. 
+- SSR is a JSON object, encoded as URL with a ssr:// prefix
+- ssr URL can be encoded as QR code for convenient parsing with a wallet
+
+### Version 0.1 
+Version 0.1 implements the standard to a minimal degree, it has the following limitations
+- No identity request, only transactions
+- Only a single extrinsics call, not more than 1
+
+It implements the rest of the standard. 
+
+### JSON format
+
+Sample
+
+```
+{
+  "chainId": "hashed",
+  "transactions": [
+    {
+      "module": "recovery",
+      "call": "createRecovery",
+      "sender": "signer",
+      "params": "[[\"5Da6BeYLC3BRvS2H3bQ6JWgMGZtqKGdaoKMPhdtYMf56VaCU\",\"5EUqh98iKNwWQjpzYQPVw3LEQiiaVMaB4Yp2ugXA5fMKFDLk\",\"5GEbpz29EkSM3vKtzuUEXtwpK8vguYm2TRRsmekQufYJDJpz\"],2,3000]"
+    }
+  ]
+}
+```
+
+Corresponding encoded URL
+```
+ssr://H4sIAAAAAAAAE0WMu26DQBRE_-XWFBYEZLsLhpDwiAwO2AQormF5hKeXBRQs_7tXSpFudObM3CEtseo-MthDiWNJMhCAUexGTFnVdyPsozu0fTY1hCuUpP1M6C-XUmwaTlJKkBHvn4-kywjlzVgVHQ8CDEix5UcQRTHIGioqCe2DpHrzSXyXrq5ingvH-GY3y8iwt5xjmbHQyWUlwIMfg8BHun8rd9vK-lzO7s-whu4xWCRbd6sKAwfVl3AQp-LyKueO9abZ9d_I0K_DKu70-uRIs8XWydcvbBms7VxMYSt-ed7Yktqd8tDUzGGNIRFEQdpsNgk8kscTHuDEbRoBAAA=
+```
