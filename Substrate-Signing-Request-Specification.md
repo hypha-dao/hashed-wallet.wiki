@@ -31,6 +31,7 @@ Sample
 ```
 {
   "chainId": "hashed",
+  "callback": "https://myserver.somwhere.com/?tx_id=$tx_id"
   "transactions": [
     {
       "module": "recovery",
