@@ -53,14 +53,21 @@ ssr://H4sIAAAAAAAAE0WMu26DQBRE_-XWFBYEZLsLhpDwiAwO2AQormF5hKeXBRQs_7tXSpFudObM3C
 ```
 ### Identity Request (draft)
 
-A server generates an identity request to identify an account
+An identity request differs from a sign and send request in that
+- No on chain action takes place
+- The callback URL must be defined and contain placeholders
+- A type of identity field is expected
+- A challenge - random string - is expected
 
-The server includes a challenge which the signer has to sign and send back
+Upon receiving an identity request, the client is expected to sign the challenge, and send it back to the callback URL. 
+
+This way a server can authenticate a user, create a session, etc. 
 
 The callback link includes placeholders for the challenge, the account used for signing, and the signed challenge. 
 
 Since only the account holder has the private key, only the account holder can sign the challenge for the account, thereby priving identity to the server.
 
+Example:
 ```
 {
   "type": "identity",
