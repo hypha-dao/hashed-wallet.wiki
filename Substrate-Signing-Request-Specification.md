@@ -76,6 +76,11 @@ Example:
 }
 ```
 
+An very detailed example of signing and verifying signatures with Polkadot JS can be found here:
+https://ioannis-tsiokos.medium.com/polkadot-aws-cognito-user-authentication-d144081fbc4e
+
+We can use this code as a template for implementing signing and verification of signatures server side.
+
 
 ### Encoding and decoding
 
