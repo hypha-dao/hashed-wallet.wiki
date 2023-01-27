@@ -51,6 +51,24 @@ Corresponding encoded URL
 ```
 ssr://H4sIAAAAAAAAE0WMu26DQBRE_-XWFBYEZLsLhpDwiAwO2AQormF5hKeXBRQs_7tXSpFudObM3CEtseo-MthDiWNJMhCAUexGTFnVdyPsozu0fTY1hCuUpP1M6C-XUmwaTlJKkBHvn4-kywjlzVgVHQ8CDEix5UcQRTHIGioqCe2DpHrzSXyXrq5ingvH-GY3y8iwt5xjmbHQyWUlwIMfg8BHun8rd9vK-lzO7s-whu4xWCRbd6sKAwfVl3AQp-LyKueO9abZ9d_I0K_DKu70-uRIs8XWydcvbBms7VxMYSt-ed7Yktqd8tDUzGGNIRFEQdpsNgk8kscTHuDEbRoBAAA=
 ```
+### Identity Request (draft)
+
+A server generates an identity request to identify an account
+
+The server includes a challenge which the signer has to sign and send back
+
+The callback link includes placeholders for the challenge, the account used for signing, and the signed challenge. 
+
+Since only the account holder has the private key, only the account holder can sign the challenge for the account, thereby priving identity to the server.
+
+```
+{
+  "type": "identity",
+  "challenge": "afx90972"
+  "callback": "https://myserver.somwhere.com/?challenge=$c&sign=$s&acct=$acct"
+}
+```
+
 
 ### Encoding and decoding
 
