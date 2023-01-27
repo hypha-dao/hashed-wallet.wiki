@@ -8,7 +8,7 @@ A Substrate Signing Request is a request to sign a substrate transaction. A wall
 
 A substrate transaction is encoded as JSON. 
 
-This allows a signing wallet to sign arbitrary transactions! 
+This allows a signing wallet to sign arbitrary transactions. 
 
 ### Properties
 
