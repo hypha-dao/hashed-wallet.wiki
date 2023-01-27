@@ -7,6 +7,7 @@ What's next
 - Transaction list on chains that support this - if this is a standard, we can implement it for all chains, if it is not a standard we could abstract it out so pieces and parachains can be added over time
 - Support for all native tokens on chain. if there is a standard, use it. If not, allow parachains to be added gradually as plug-ins. 
 
+#### Replace Polkadot JS browser solution
 - Native implementation of WS connection to substrate nodes
 -- Query data (api.query...)
 -- Metadata 
