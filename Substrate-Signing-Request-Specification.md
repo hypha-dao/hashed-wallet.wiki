@@ -28,7 +28,7 @@ Version 0.1 implements the standard to a minimal degree, it has the following li
 
 It implements the rest of the standard. 
 
-### JSON format
+### JSON format sign and send request
 
 Sample
 
