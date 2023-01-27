@@ -6,6 +6,10 @@
 ### Overview
 A Substrate Signing Request is a request to sign a substrate transaction. A wallet implementing this standard can create SSR URLs and process SSR URLs. 
 
+A substrate transaction is encoded as JSON. 
+
+This allows a signing wallet to sign arbitrary transactions! 
+
 ### Properties
 
 A SSR has the following properties:
